@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <script>document.documentElement.classList.add('reveal-pending');</script>
+    <style>
+        .reveal-pending main,
+        .reveal-pending header { opacity: 0 !important; }
+        html { background-color: #060814 !important; }
+        body { background-color: #060814 !important; }
+        main, header { transition: opacity 0.35s ease; }
+    </style>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Community Hero - Civic Telemetry</title>
+    
+    <!-- Load Tailwind & Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "bg-dark": "#060814",
+                        "panel-glass": "rgba(13, 17, 38, 0.65)",
+                        "panel-border": "rgba(0, 240, 255, 0.12)",
+                        "neon-cyan": "#00f0ff",
+                        "neon-blue": "#3b82f6",
+                        "neon-purple": "#a855f7",
+                        "neon-pink": "#ff007f",
+                        "status-reported": "#ef4444",
+                        "status-progress": "#f97316",
+                        "status-resolved": "#10b981",
+                        "text-main": "#e2e8f0",
+                        "text-muted": "#94a3b8"
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Premium 3D Custom CSS Styles -->
+    <style>
+        :root {
+            --bg-dark: #060814;
+            --panel-glass: rgba(13, 17, 38, 0.65);
+            --neon-cyan: #00f0ff;
+            --neon-blue: #3b82f6;
+            --neon-purple: #a855f7;
+            --neon-pink: #ff007f;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark) !important;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+                linear-gradient(180deg, #060814 0%, #0d1127 100%) !important;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+        
+        .glass-panel {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background-color: rgba(13, 17, 38, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .glass-panel:hover {
+            border-color: rgba(0, 240, 255, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 240, 255, 0.1), inset 1px 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px; left: 0;
+            width: 0; height: 2px;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 10px var(--neon-cyan);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        /* Ambient animated grids background */
+        .ambient-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+        }
+        
+        .glow-pulse {
+            animation: pulse-glow 2s infinite ease-in-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.9; filter: drop-shadow(0 0 8px currentColor); }
+        }
+
+        /* 3D Spin Animation Keyframes */
+        @keyframes spin3D {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            perspective: 800px;
+        }
+
+        /* 3D Carousel Styles */
+        .carousel-viewport {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+            height: 590px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .carousel-stage {
+            width: 340px;
+            height: 510px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .carousel-card {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: opacity 0.8s, filter 0.8s, transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        /* Active card at the front */
+        .carousel-card.active-card {
+            opacity: 1;
+            filter: blur(0);
+            pointer-events: auto;
+            transform: var(--card-transform) scale(1);
+        }
+
+        /* Inactive cards are invisible to prevent overlapping with arrows or sides */
+        .carousel-card.inactive-card {
+            opacity: 0;
+            filter: blur(8px);
+            pointer-events: none;
+            transform: var(--card-transform) scale(0.85);
+        }
+
+        /* Float animation for card container */
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .carousel-card-float {
+            animation: cardFloat 6s ease-in-out infinite;
+            height: 100%;
+            width: 100%;
+            will-change: transform;
+        }
+
+        #card1 .carousel-card-float {
+            animation-delay: -1.5s;
+        }
+
+        #card2 .carousel-card-float {
+            animation-delay: -3.0s;
+        }
+
+        #card3 .carousel-card-float {
+            animation-delay: -4.5s;
+        }
+    </style>
+</head>
+
+<body class="bg-[#060814] text-text-main antialiased overflow-x-hidden relative pb-32">
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenuOverlay" class="hidden fixed inset-0 z-[100] bg-[#060814]/95 backdrop-blur-xl flex flex-col items-center justify-center gap-6">
+        <button id="closeMobileMenuBtn" class="absolute top-6 right-6 text-neon-cyan hover:text-white p-2 transition-all active:scale-95">
+            <span class="material-symbols-outlined text-3xl">close</span>
+        </button>
+        <a href="index.html" class="mobile-nav-link text-lg font-extrabold uppercase tracking-widest text-gray-400 hover:text-neon-cyan transition-all">Explore Map</a>
+        <a href="report.html" class="mobile-nav-link text-lg font-extrabold uppercase tracking-widest text-gray-400 hover:text-neon-cyan transition-all">Report</a>
+        <a href="issues.html" class="mobile-nav-link text-lg font-extrabold uppercase tracking-widest text-gray-400 hover:text-neon-cyan transition-all">Feed</a>
+        <a href="dashboard.html" class="mobile-nav-link text-lg font-extrabold uppercase tracking-widest text-gray-400 hover:text-neon-cyan transition-all">Stats</a>
+        <a href="leaderboard.html" class="mobile-nav-link text-lg font-extrabold uppercase tracking-widest text-gray-400 hover:text-neon-cyan transition-all">Leaderboard</a>
+        <a href="research.html" class="mobile-nav-link text-lg font-extrabold uppercase tracking-widest text-gray-400 hover:text-neon-cyan transition-all">Civic Telemetry</a>
+    </div>
+
+
+    <!-- Ambient Grid & Orbs -->
+    <div class="ambient-grid"></div>
+    <div class="fixed top-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-neon-purple/5 blur-[150px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[70vw] h-[70vw] rounded-full bg-neon-cyan/5 blur-[150px] pointer-events-none z-0"></div>
+
+    <!-- TopAppBar -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center justify-between w-[92%] max-w-6xl bg-[#080d22]/85 backdrop-blur-xl rounded-full px-4 md:px-8 py-3 border border-[#00f0ff]/10 shadow-[0_16px_40px_rgba(0,0,0,0.6)]">
+        <a href="index.html" class="flex items-center gap-3 group cursor-pointer transition-opacity hover:opacity-90">
+            <span class="material-symbols-outlined text-neon-cyan text-3xl group-hover:scale-105 transition-transform" style="font-variation-settings: 'FILL' 1;">hub</span>
+            <span class="font-extrabold text-base sm:text-lg md:text-xl text-white tracking-tight">Community<span class="text-neon-cyan drop-shadow-[0_0_10px_rgba(0,240,255,0.4)]">Hero</span></span>
+        </a>
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex gap-8 items-center">
+            <a href="index.html" class="text-xs font-bold uppercase tracking-wider nav-link text-gray-400 hover:text-white transition-colors">Explore Map</a>
+            <a href="report.html" class="text-xs font-bold uppercase tracking-wider nav-link text-gray-400 hover:text-white transition-colors">Report</a>
+            <a href="issues.html" class="text-xs font-bold uppercase tracking-wider nav-link text-gray-400 hover:text-white transition-colors">Feed</a>
+            <a href="dashboard.html" class="text-xs font-bold uppercase tracking-wider nav-link text-gray-400 hover:text-white transition-colors">Stats</a>
+            <a href="leaderboard.html" class="text-xs font-bold uppercase tracking-wider nav-link text-gray-400 hover:text-white transition-colors">Leaderboard</a>
+            <a href="research.html" class="text-xs font-bold uppercase tracking-wider nav-link active text-white">Civic Telemetry</a>
+        </nav>
+        <div class="flex items-center gap-2 md:gap-4">
+            <button class="relative group hover:opacity-85 transition-opacity">
+                <img class="w-9 h-9 rounded-full border-2 border-neon-cyan/30 object-cover shadow-[0_0_15px_rgba(0,240,255,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeaO7RYn1TQ2fINlgLmquseec2Fh2_DpQDxgxJAy7l1CaO-F4fZzQCjRChmlu8wmIbXmbzUv4dXzJu_LN0Z9nONyyEVzypneJDcFZXHFMJIlMz_ZQ6O4BjK95Ve0jwgYDwCfAm2FBeqZpF1KVWVhkj4r0M_a7DJlKfRgh9yw1-5zTPMVyLxRJXZ1j9JqFDWHuvyHLKj6IzroQ2Dh6l9D_WjcJ4EKL5UcqTx4bQowVS59j9Slol3I1Cwz83aNB-R2HWI0G6X0n89mzx" alt="User Avatar"/>
+            </button>
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobileMenuBtn" class="md:hidden text-neon-cyan hover:text-white p-1 ml-2 flex items-center justify-center transition-all active:scale-95">
+                <span class="material-symbols-outlined text-2xl">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 px-4 md:pt-28 md:px-8 w-full max-w-6xl mx-auto relative z-10 flex flex-col gap-8">
+        <!-- Page Header & 3D Telemetry Hologram Split layout -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-2">
+            <div class="max-w-2xl text-center md:text-left">
+                <h2 class="font-black text-3xl md:text-4xl text-white tracking-tight">Civic Telemetry & Insights</h2>
+                <p class="text-text-muted text-sm mt-2 leading-relaxed">
+                    Real-time national datasets, official metrics, and pain-point analysis for Indian urban municipal local bodies. Our AI visual telemetry framework solves these real-world issues.
+                </p>
+            </div>
+            
+            <!-- 3D Rotating Telemetry Hologram -->
+            <div class="shrink-0 relative w-36 h-36 flex items-center justify-center transform-style-3d select-none">
+                <div class="absolute w-32 h-32 rounded-full border border-neon-cyan/40 animate-[spin3D_10s_linear_infinite]" style="transform: rotateX(70deg) rotateY(20deg); transform-style: preserve-3d;"></div>
+                <div class="absolute w-32 h-32 rounded-full border border-neon-purple/40 animate-[spin3D_12s_linear_infinite]" style="transform: rotateX(-70deg) rotateY(40deg); transform-style: preserve-3d;"></div>
+                <div class="absolute w-32 h-32 rounded-full border border-neon-pink/40 animate-[spin3D_15s_linear_infinite]" style="transform: rotateY(90deg) rotateX(10deg); transform-style: preserve-3d;"></div>
+                <div class="absolute w-24 h-24 rounded-full border border-dashed border-neon-cyan/25 animate-[spin3D_8s_linear_infinite_reverse]" style="transform: rotateX(45deg); transform-style: preserve-3d;"></div>
+                <div class="absolute text-[8px] font-black tracking-widest text-neon-cyan uppercase animate-pulse">Telemetry Grid</div>
+            </div>
+        </div>
+
+        <!-- 3D Rotating Telemetry Carousel -->
+        <div class="relative w-full flex flex-col items-center justify-center my-4 overflow-visible">
+            <!-- Carousel Viewport -->
+            <div class="carousel-viewport select-none" id="carouselViewport">
+                <!-- Stage -->
+                <div class="carousel-stage" id="carouselStage">
+                    
+                    <!-- Road Infrastructure Crisis Card (Index 0) -->
+                    <div class="carousel-card active-card" id="card0" style="--card-transform: rotateY(0deg) translateZ(280px); transform: rotateY(0deg) translateZ(280px);">
+                        <div class="carousel-card-float">
+                            <div class="glass-panel rounded-3xl p-6 border border-neon-cyan/20 h-full flex flex-col gap-4 relative overflow-hidden group">
+                                <div class="absolute -top-10 -right-10 w-24 h-24 bg-neon-cyan/5 rounded-full blur-xl group-hover:bg-neon-cyan/10 transition-all"></div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-neon-cyan text-3xl">edit_road</span>
+                                    <h3 class="font-extrabold text-base text-white">Road Infrastructure Crisis</h3>
+                                </div>
+                                <p class="text-xs text-text-muted leading-relaxed">
+                                    Indian urban road networks suffer from systemic maintenance lapses, causing severe vehicle damage and high accident fatality rates.
+                                </p>
+                                <div class="space-y-3.5 mt-2 flex-grow">
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider">Annual Fatalities</div>
+                                        <div class="text-lg font-black text-white mt-0.5">10,000+ Deaths</div>
+                                        <p class="text-[9px] text-neon-cyan mt-0.5 font-semibold">Directly attributed to pothole impacts (MoRTH Report).</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider font-semibold">Financial Loss</div>
+                                        <div class="text-lg font-black text-white mt-0.5">+30% Fuel Waste</div>
+                                        <p class="text-[9px] text-neon-cyan mt-0.5">Due to slow vehicular movement and bumper-to-bumper delays.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider font-semibold font-semibold">Emergency Latency</div>
+                                        <div class="text-lg font-black text-white mt-0.5">+10 Minutes</div>
+                                        <p class="text-[9px] text-neon-cyan mt-0.5">Average delay added to critical emergency vehicles.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Solid Waste Crisis Card (Index 1) -->
+                    <div class="carousel-card inactive-card" id="card1" style="--card-transform: rotateY(90deg) translateZ(280px); transform: rotateY(90deg) translateZ(280px) scale(0.85);">
+                        <div class="carousel-card-float">
+                            <div class="glass-panel rounded-3xl p-6 border border-neon-purple/20 h-full flex flex-col gap-4 relative overflow-hidden group">
+                                <div class="absolute -top-10 -right-10 w-24 h-24 bg-neon-purple/5 rounded-full blur-xl group-hover:bg-neon-purple/10 transition-all"></div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-neon-purple text-3xl">delete_sweep</span>
+                                    <h3 class="font-extrabold text-base text-white">Solid Waste Crisis</h3>
+                                </div>
+                                <p class="text-xs text-text-muted leading-relaxed">
+                                    Rapid urbanization has outstripped municipal solid waste collection capacities, resulting in unauthorized overflow dumps.
+                                </p>
+                                <div class="space-y-3.5 mt-2 flex-grow">
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider">Annual Generation</div>
+                                        <div class="text-lg font-black text-white mt-0.5">62 Million Tonnes</div>
+                                        <p class="text-[9px] text-neon-purple mt-0.5 font-semibold">Total solid waste produced across urban areas (CPCB India).</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider font-semibold">Secondary Collection Gap</div>
+                                        <div class="text-lg font-black text-white mt-0.5">35% Uncleared</div>
+                                        <p class="text-[9px] text-neon-purple mt-0.5">Secondary waste points remaining overflowing for >72 hours.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider font-semibold">Epidemic Risk</div>
+                                        <div class="text-lg font-black text-white mt-0.5">4.2x Infection Factor</div>
+                                        <p class="text-[9px] text-neon-purple mt-0.5">Increase in disease vectors within 500m of uncleared piles.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Water Leakage Card (Index 2) -->
+                    <div class="carousel-card inactive-card" id="card2" style="--card-transform: rotateY(180deg) translateZ(280px); transform: rotateY(180deg) translateZ(280px) scale(0.85);">
+                        <div class="carousel-card-float">
+                            <div class="glass-panel rounded-3xl p-6 border border-neon-pink/20 h-full flex flex-col gap-4 relative overflow-hidden group">
+                                <div class="absolute -top-10 -right-10 w-24 h-24 bg-neon-pink/5 rounded-full blur-xl group-hover:bg-neon-pink/10 transition-all"></div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-neon-pink text-3xl">water_drop</span>
+                                    <h3 class="font-extrabold text-base text-white">Urban Water Leakages</h3>
+                                </div>
+                                <p class="text-xs text-text-muted leading-relaxed">
+                                    Corroded distribution networks leak millions of liters of potable water, while sewer lines seep contaminants into drinking supply pipelines.
+                                </p>
+                                <div class="space-y-3.5 mt-2 flex-grow">
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider">Non-Revenue Water (NRW)</div>
+                                        <div class="text-lg font-black text-white mt-0.5">38% Potable Loss</div>
+                                        <p class="text-[9px] text-neon-pink mt-0.5 font-semibold">Lost due to pipeline cracks before reaching households.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider font-semibold">Metro Daily Loss</div>
+                                        <div class="text-lg font-black text-white mt-0.5">2.2 Million Liters</div>
+                                        <p class="text-[9px] text-neon-pink mt-0.5 font-semibold font-semibold">Wasted clean drinking water daily per smart city center.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider font-semibold font-semibold">Contamination Rates</div>
+                                        <div class="text-lg font-black text-white mt-0.5">18% of Wards</div>
+                                        <p class="text-[9px] text-neon-pink mt-0.5">Experiencing fecal/sewage contamination due to joint cracks.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resolution Times SLA Comparison Card (Index 3) -->
+                    <div class="carousel-card inactive-card" id="card3" style="--card-transform: rotateY(270deg) translateZ(280px); transform: rotateY(270deg) translateZ(280px) scale(0.85);">
+                        <div class="carousel-card-float">
+                            <div class="glass-panel rounded-3xl p-6 border border-neon-cyan/20 h-full flex flex-col gap-4 relative overflow-hidden group">
+                                <div class="absolute -top-10 -right-10 w-24 h-24 bg-neon-cyan/5 rounded-full blur-xl group-hover:bg-neon-cyan/10 transition-all"></div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-neon-cyan text-3xl">analytics</span>
+                                    <h3 class="font-extrabold text-base text-white">AI Resolution SLA Efficiency</h3>
+                                </div>
+                                <p class="text-xs text-text-muted leading-relaxed">
+                                    Comparison of mean time to resolution between legacy municipal portals and Community Hero's automated AI dispatch workflows.
+                                </p>
+                                <div class="space-y-3.5 mt-2 flex-grow">
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider">Legacy Municipal Portals</div>
+                                        <div class="text-lg font-black text-status-reported mt-0.5">14.2 Days</div>
+                                        <p class="text-[9px] text-text-muted mt-0.5 font-semibold">Average SLA from manual forms & routing latency.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider">Community Hero AI</div>
+                                        <div class="text-lg font-black text-status-resolved mt-0.5">48 Hours</div>
+                                        <p class="text-[9px] text-neon-cyan mt-0.5 font-semibold">Target SLA with automated visual parsing & remediation routing.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                        <div class="text-[9px] text-text-muted font-bold uppercase tracking-wider mb-2">SLA Comparison Bar Chart</div>
+                                        <!-- Bar 1 -->
+                                        <div class="flex flex-col gap-1 mb-2">
+                                            <div class="flex justify-between text-[8px] font-bold text-text-muted">
+                                                <span>Legacy SLA</span>
+                                                <span class="text-status-reported">14.2 Days (100%)</span>
+                                            </div>
+                                            <div class="w-full h-1.5 bg-[#07080a] rounded-full overflow-hidden border border-white/5">
+                                                <div class="h-full bg-status-reported rounded-full" style="width: 100%; box-shadow: 0 0 6px rgba(239,68,68,0.45);"></div>
+                                            </div>
+                                        </div>
+                                        <!-- Bar 2 -->
+                                        <div class="flex flex-col gap-1">
+                                            <div class="flex justify-between text-[8px] font-bold text-text-muted">
+                                                <span>Community Hero AI</span>
+                                                <span class="text-status-resolved">48 Hours (14%)</span>
+                                            </div>
+                                            <div class="w-full h-1.5 bg-[#07080a] rounded-full overflow-hidden border border-white/5">
+                                                <div class="h-full bg-status-resolved rounded-full" style="width: 14%; box-shadow: 0 0 6px rgba(16,185,129,0.45);"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Navigation Arrows -->
+                <button class="hidden md:flex absolute left-1.5 md:left-6 w-11 h-11 rounded-full bg-white/5 border border-white/10 items-center justify-center text-white hover:bg-white/15 hover:border-[#00f0ff]/40 transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)] cursor-pointer z-30" id="carouselPrevBtn" aria-label="Previous Slide">
+                    <span class="material-symbols-outlined text-xl">arrow_back</span>
+                </button>
+                <button class="hidden md:flex absolute right-1.5 md:right-6 w-11 h-11 rounded-full bg-white/5 border border-white/10 items-center justify-center text-white hover:bg-white/15 hover:border-[#00f0ff]/40 transition-all shadow-[0_0_15px_rgba(0,0,0,0.5)] cursor-pointer z-30" id="carouselNextBtn" aria-label="Next Slide">
+                    <span class="material-symbols-outlined text-xl">arrow_forward</span>
+                </button>
+            </div>
+
+            <!-- Indicators and Carousel Controls -->
+            <div class="flex items-center gap-3 mt-4 z-20">
+                <span class="w-2.5 h-2.5 rounded-full cursor-pointer transition-all bg-neon-cyan w-6" id="dot0" onclick="rotateCarouselTo(0)"></span>
+                <span class="w-2.5 h-2.5 rounded-full cursor-pointer transition-all bg-white/20 hover:bg-white/40" id="dot1" onclick="rotateCarouselTo(1)"></span>
+                <span class="w-2.5 h-2.5 rounded-full cursor-pointer transition-all bg-white/20 hover:bg-white/40" id="dot2" onclick="rotateCarouselTo(2)"></span>
+                <span class="w-2.5 h-2.5 rounded-full cursor-pointer transition-all bg-white/20 hover:bg-white/40" id="dot3" onclick="rotateCarouselTo(3)"></span>
+            </div>
+        </div>
+
+
+    </main>
+
+    <!-- BottomNavBar (Mobile only) -->
+    <nav class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex justify-around items-center w-[92%] max-w-lg bg-[#080d22]/85 backdrop-blur-xl rounded-full px-6 py-3 border border-[#00f0ff]/15 shadow-[0_16px_40px_rgba(0,0,0,0.6)] md:hidden">
+        <a href="index.html" class="flex flex-col items-center justify-center text-gray-400 hover:text-neon-cyan transition-all px-1.5 shrink-0">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">explore</span>
+            <span class="text-[8px] mt-0.5 font-bold uppercase tracking-wider">Map</span>
+        </a>
+        <a href="report.html" class="flex flex-col items-center justify-center text-gray-400 hover:text-neon-cyan transition-all px-1.5 shrink-0">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">add_location_alt</span>
+            <span class="text-[8px] mt-0.5 font-bold uppercase tracking-wider">Report</span>
+        </a>
+        <a href="issues.html" class="flex flex-col items-center justify-center text-gray-400 hover:text-neon-cyan transition-all px-1.5 shrink-0">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">view_list</span>
+            <span class="text-[8px] mt-0.5 font-bold uppercase tracking-wider">Feed</span>
+        </a>
+        <a href="dashboard.html" class="flex flex-col items-center justify-center text-gray-400 hover:text-neon-cyan transition-all px-1.5 shrink-0">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">bar_chart</span>
+            <span class="text-[8px] mt-0.5 font-bold uppercase tracking-wider">Stats</span>
+        </a>
+        <a href="leaderboard.html" class="flex flex-col items-center justify-center text-gray-400 hover:text-neon-cyan transition-all px-1.5 shrink-0">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 0;">trophy</span>
+            <span class="text-[8px] mt-0.5 font-bold uppercase tracking-wider">Rank</span>
+        </a>
+        <a href="research.html" class="flex flex-col items-center justify-center text-neon-cyan transition-all px-1.5 shrink-0">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">query_stats</span>
+            <span class="text-[8px] mt-0.5 font-bold uppercase tracking-wider">Telemetry</span>
+        </a>
+    </nav>
+
+    <!-- 3D Carousel Script -->
+    <script>
+        let currentCarouselIdx = 0;
+        const totalCarouselCards = 4;
+        let carouselInterval = null;
+        
+        function rotateCarouselTo(idx) {
+            currentCarouselIdx = (idx + totalCarouselCards) % totalCarouselCards;
+            
+            const stage = document.getElementById("carouselStage");
+            if (!stage) return;
+            
+            // Rotate the stage around the Y axis by 90deg increments
+            stage.style.transform = `rotateY(${-currentCarouselIdx * 90}deg)`;
+            
+            // Update active/inactive classes for depth effect in a 4-card cylinder
+            for (let i = 0; i < totalCarouselCards; i++) {
+                const card = document.getElementById(`card${i}`);
+                const dot = document.getElementById(`dot${i}`);
+                if (card) {
+                    if (i === currentCarouselIdx) {
+                        card.className = "carousel-card active-card";
+                        card.style.transform = `rotateY(${i * 90}deg) translateZ(280px) scale(1)`;
+                    } else {
+                        card.className = "carousel-card inactive-card";
+                        card.style.transform = `rotateY(${i * 90}deg) translateZ(280px) scale(0.85)`;
+                    }
+                }
+                if (dot) {
+                    if (i === currentCarouselIdx) {
+                        dot.className = "w-2.5 h-2.5 rounded-full cursor-pointer transition-all bg-neon-cyan w-6";
+                    } else {
+                        dot.className = "w-2.5 h-2.5 rounded-full cursor-pointer transition-all bg-white/20 hover:bg-white/40";
+                    }
+                }
+            }
+        }
+        
+        function nextCarouselCard() {
+            rotateCarouselTo(currentCarouselIdx + 1);
+        }
+        
+        function prevCarouselCard() {
+            rotateCarouselTo(currentCarouselIdx - 1);
+        }
+        
+        function startCarouselAutoRotate() {
+            stopCarouselAutoRotate();
+            carouselInterval = setInterval(nextCarouselCard, 6000);
+        }
+        
+        function stopCarouselAutoRotate() {
+            if (carouselInterval) {
+                clearInterval(carouselInterval);
+                carouselInterval = null;
+            }
+        }
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            const prevBtn = document.getElementById("carouselPrevBtn");
+            const nextBtn = document.getElementById("carouselNextBtn");
+            const viewport = document.getElementById("carouselViewport");
+            
+            if (prevBtn) prevBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                prevCarouselCard();
+                startCarouselAutoRotate(); // Reset interval
+            });
+            if (nextBtn) nextBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                nextCarouselCard();
+                startCarouselAutoRotate(); // Reset interval
+            });
+            
+            if (viewport) {
+                viewport.addEventListener("mouseenter", stopCarouselAutoRotate);
+                viewport.addEventListener("mouseleave", startCarouselAutoRotate);
+                
+                // Swipe Gestures for Mobile
+                let touchStartX = 0;
+                let touchEndX = 0;
+                
+                viewport.addEventListener("touchstart", (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                
+                viewport.addEventListener("touchend", (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    handleSwipe();
+                }, { passive: true });
+                
+                function handleSwipe() {
+                    const threshold = 50; // Minimum drag distance
+                    const diffX = touchEndX - touchStartX;
+                    
+                    if (Math.abs(diffX) > threshold) {
+                        if (diffX > 0) {
+                            // Swipe Right -> Show Previous
+                            prevCarouselCard();
+                        } else {
+                            // Swipe Left -> Show Next
+                            nextCarouselCard();
+                        }
+                        startCarouselAutoRotate(); // Reset auto-rotate interval
+                    }
+                }
+            }
+            
+            // Set initial state
+            rotateCarouselTo(0);
+            startCarouselAutoRotate();
+        });
+    </script>
+
+    <!-- Required Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/chatbot.js" defer></script>
+
+    <!-- Mobile Menu Toggle Controller -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+            const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+            
+            if (mobileMenuBtn && closeMobileMenuBtn && mobileMenuOverlay) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenuOverlay.classList.remove('hidden');
+                });
+                closeMobileMenuBtn.addEventListener('click', () => {
+                    mobileMenuOverlay.classList.add('hidden');
+                });
+                
+                // Highlight active link
+                const currentPath = window.location.pathname;
+                const currentPage = currentPath.substring(currentPath.lastIndexOf('/') + 1) || 'index.html';
+                mobileMenuOverlay.querySelectorAll('a').forEach(link => {
+                    const href = link.getAttribute('href');
+                    if (href === currentPage) {
+                        link.classList.remove('text-gray-400');
+                        link.classList.add('text-neon-cyan', 'drop-shadow-[0_0_10px_rgba(0,240,255,0.4)]');
+                    }
+                    link.addEventListener('click', () => {
+                        mobileMenuOverlay.classList.add('hidden');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

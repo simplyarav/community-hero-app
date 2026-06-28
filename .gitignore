@@ -1,0 +1,11 @@
+.env
+backend/.env
+frontend/.env
+__pycache__/
+*.pyc
+uploads/
+venv/
+.env.local
+node_modules/
+.gemini/
+scratch/
